@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öykü & Enes • Bizim Küçük Evrenimiz</title>
+<style>
+:root{
+  --bg:#fff7fb; --card:rgba(255,255,255,.78); --ink:#332531;
+  --pink:#ef6fa8; --rose:#d94e89; --soft:#ffd7e8; --lav:#eadcff;
+  --shadow:0 20px 60px rgba(95,38,69,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 10% 10%,#ffe8f2,transparent 35%),radial-gradient(circle at 90% 20%,#eee5ff,transparent 30%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+button,input{font:inherit}
+.hidden{display:none!important}
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative}
+.lock-card{width:min(470px,100%);padding:42px 30px;text-align:center;border:1px solid rgba(255,255,255,.8);background:var(--card);backdrop-filter:blur(18px);border-radius:30px;box-shadow:var(--shadow)}
+.heart{font-size:64px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.lock-card h1{font-size:34px;margin:8px 0 8px}
+.lock-card p{opacity:.7;line-height:1.6}
+.password{display:flex;gap:10px;margin-top:24px}
+.password input{flex:1;border:1px solid #efd2e0;border-radius:16px;padding:15px 16px;background:#fff;outline:none}
+.password button,.cta{border:0;border-radius:16px;padding:15px 19px;background:linear-gradient(135deg,var(--rose),#f493bc);color:white;font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(217,78,137,.25)}
+#error{color:#c43c72;font-size:13px;margin-top:12px;min-height:18px}
+#site{display:none}
+.hero{min-height:94vh;display:grid;place-items:center;padding:70px 20px 40px;text-align:center;position:relative}
+.hero-inner{max-width:850px}
+.kicker{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:var(--rose);font-weight:800}
+.hero h1{font-size:clamp(48px,10vw,100px);line-height:.9;margin:18px 0;background:linear-gradient(135deg,#9b3f70,#f08ab5,#7c61a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(18px,3vw,24px);line-height:1.6;max-width:680px;margin:0 auto;color:#594650}
+.scroll{margin-top:34px;display:inline-block;color:#8c6175;text-decoration:none}
+.floating-heart{position:absolute;animation:float 6s ease-in-out infinite;opacity:.7;font-size:24px}
+.h1{left:10%;top:20%}.h2{right:12%;top:25%;animation-delay:1s}.h3{left:18%;bottom:15%;animation-delay:2s}.h4{right:18%;bottom:12%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-22px) rotate(8deg)}}
+section{width:min(1100px,92%);margin:0 auto;padding:80px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:38px;margin:8px 0}.section-title p{opacity:.65}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.photo{overflow:hidden;border-radius:24px;background:#fff;box-shadow:var(--shadow);min-height:230px;position:relative}
+.photo:nth-child(1){grid-column:span 7}.photo:nth-child(2){grid-column:span 5}.photo:nth-child(3){grid-column:span 5}.photo:nth-child(4){grid-column:span 7}.photo:nth-child(5){grid-column:span 12;max-height:560px}
+.photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s}
+.photo:hover img{transform:scale(1.04)}
+.caption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);padding:10px 14px;border-radius:14px;font-weight:700}
+.timeline{display:grid;gap:18px}
+.note{background:var(--card);border:1px solid #f0d9e5;border-radius:24px;padding:24px;box-shadow:0 12px 35px rgba(95,38,69,.08)}
+.note strong{color:var(--rose)}
+.note p{line-height:1.75;margin-bottom:0}
+.love-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.love-card{padding:26px;border-radius:24px;background:#fff;box-shadow:var(--shadow);text-align:center}
+.love-card .emoji{font-size:34px}.love-card h3{margin:12px 0 8px}.love-card p{line-height:1.65;opacity:.75}
+.kids{background:linear-gradient(135deg,#eef8ff,#fff1f7);border-radius:40px;padding:45px 28px}
+.kid-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kid-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:22px;box-shadow:0 12px 30px rgba(53,76,110,.12)}
+.chat{margin-top:32px;display:grid;gap:14px}
+.bubble{max-width:78%;padding:16px 18px;border-radius:20px;line-height:1.5;box-shadow:0 8px 20px rgba(55,65,100,.08)}
+.bubble.left{background:#fff;border-top-left-radius:6px}.bubble.right{margin-left:auto;background:#ffe0ed;border-top-right-radius:6px}
+.bubble b{display:block;margin-bottom:4px}
+.secret{background:#2f2530;color:white;border-radius:38px;text-align:center;padding:70px 25px;box-shadow:0 25px 80px rgba(47,37,48,.25)}
+.secret h2{font-size:44px;margin:8px 0 16px}.secret p{opacity:.78;line-height:1.7;max-width:650px;margin:0 auto 28px}
+#surprise{display:none;margin:28px auto 0;max-width:680px;background:rgba(255,255,255,.1);padding:25px;border-radius:24px;font-size:19px;line-height:1.7}
+footer{text-align:center;padding:40px 20px 70px;color:#8b6c7b}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.heart-pop{position:absolute;animation:rise 2.4s ease-out forwards;font-size:22px}
+.confetti{position:absolute;width:9px;height:16px;border-radius:3px;animation:confettiFall 2.8s cubic-bezier(.2,.7,.2,1) forwards;transform:translateY(-20px) rotate(0)}
+@keyframes rise{to{transform:translateY(-180px) rotate(20deg);opacity:0}}
+@keyframes confettiFall{to{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:0}}
+
+
+.couple-section{padding-top:55px}.memory-card{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:linear-gradient(135deg,#fff,#fff0f7);border:1px solid #f3ccdd;border-radius:36px;overflow:hidden;box-shadow:0 24px 70px rgba(95,38,69,.13)}
+.memory-photo{min-height:620px;background:#f5d9e7}.memory-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}.memory-side{padding:55px 38px;display:flex;flex-direction:column;justify-content:center;position:relative}.memory-heart{font-size:70px;color:#ee6da6;line-height:1;margin-bottom:15px}.memory-side h3{font-family:Georgia,serif;font-size:42px;line-height:1.08;margin:15px 0;color:#4a2d3b}.memory-side p{line-height:1.8;color:#745a66}.mini-note{margin-top:20px;padding:17px;border:1px solid #f0c4d8;background:#fff;border-radius:20px;text-align:center;font-weight:800;color:#d6538b}.mini-note span{font-weight:500;font-size:13px;color:#8c6c7b}.future-card{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px;padding:40px;border-radius:36px;background:linear-gradient(135deg,#fff0f7,#f3efff);border:1px solid #edd9e7;box-shadow:var(--shadow)}.future-copy h2{font-size:38px;margin:8px 0}.future-copy p{line-height:1.75;opacity:.72}.future-names{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.future-names span,.future-names b{background:#fff;border:1px solid #f0d0df;border-radius:99px;padding:8px 12px;color:#b94c7e}.future-names b{background:#ffe0ed}.family-visual{text-align:center;min-height:240px;display:grid;place-items:center;position:relative;background:rgba(255,255,255,.55);border-radius:30px}.family-orbit{position:absolute;font-size:90px;color:#ee76aa;opacity:.18;animation:pulse 2s infinite}.family-people{font-size:62px;z-index:1}.family-kids{font-size:38px;margin-top:-30px;z-index:1}.family-visual small{color:#9b6e84;font-weight:700}
+.game-card{background:rgba(255,255,255,.86);border:1px solid #f1d5e4;border-radius:34px;padding:30px;box-shadow:var(--shadow);margin-top:22px;overflow:hidden}
+.game-head,.journey-title{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.game-head h3,.journey-title h3{font-size:30px;margin:8px 0}.game-head p,.journey-title p{opacity:.7;line-height:1.6}
+.score-pill,.distance-box{background:#fff0f7;border:1px solid #f4c8dc;border-radius:18px;padding:12px 16px;font-weight:800;color:#c74b80;white-space:nowrap}
+.sos-top-heart{text-align:center;font-size:48px;line-height:1;margin:4px 0 8px;filter:drop-shadow(0 8px 15px rgba(239,111,168,.28));animation:pulse 1.6s infinite}.sos-top-label{text-align:center;letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:900;color:#e7659d;margin-bottom:18px}
+.sos-board-layout{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:28px;align-items:center;margin-top:20px}.sos-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:linear-gradient(135deg,#fff2f8,#f7f0ff);padding:14px;border-radius:28px;border:1px solid #f0d6e4}.sos-cell{aspect-ratio:1;border:1px solid #f2cfe0;border-radius:20px;background:#fff;box-shadow:0 8px 20px rgba(95,38,69,.07);font-size:42px;font-weight:900;color:#d6538b;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}.sos-cell:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 14px 26px rgba(95,38,69,.12)}.sos-cell:disabled{cursor:default}.sos-cell.win{background:#ffe1ee;box-shadow:0 0 0 3px #f29bc1,0 10px 30px rgba(239,111,168,.25)}
+.sos-controls{background:#fff7fb;border-radius:26px;padding:24px;border:1px solid #f3d5e3}.sos-controls h4{margin:0 0 8px;font-size:20px}.sos-controls p{opacity:.7;line-height:1.55;font-size:14px}.letter-picks{display:flex;gap:12px;margin:18px 0}.letter-pick{flex:1;border:2px solid #f1c7d9;background:#fff;border-radius:18px;padding:14px;font-size:30px;font-weight:900;color:#d6538b;cursor:pointer}.letter-pick.active{background:#ffe0ed;border-color:#e85d98;box-shadow:0 8px 20px rgba(232,93,152,.2)}.sos-status{min-height:50px;padding:13px 15px;border-radius:16px;background:#fff;border:1px dashed #efb7d0;line-height:1.45;font-size:13px;color:#7d6070}.sos-reset{border:0;background:transparent;color:#a45c7c;text-decoration:underline;cursor:pointer;margin-top:14px}.sos-scoreline{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.mini-score{background:#fff0f7;border-radius:14px;padding:8px 11px;font-weight:800;color:#a64b75}.sos-win{display:none;text-align:center;margin-top:18px;padding:17px;border-radius:20px;background:linear-gradient(135deg,#fff0f7,#fff);border:2px dashed #ee93bb;color:#cf4e87;font-weight:900;animation:pop .55s ease}.sos-win.show{display:block}
+.journey-game{background:linear-gradient(135deg,#edf7ff,#fff0f7)}.route{height:300px;margin:28px 0 15px;display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:end;gap:10px}.city{text-align:center;font-weight:900;color:#b54777}.city>span{display:inline-block;background:#fff;border:1px solid #f0c9dc;border-radius:16px;padding:8px 13px;position:relative;z-index:2}.city-icon{font-size:70px;margin-top:15px}.path{height:190px;position:relative;min-width:0}.road{position:absolute;left:0;right:0;bottom:30px;border-top:5px dashed #8f8792}.traveler{position:absolute;bottom:50px;left:0;font-size:52px;filter:drop-shadow(0 8px 5px rgba(0,0,0,.12));transition:left .12s linear;z-index:3;transform:translateX(-50%)}.cloud{position:absolute;font-size:35px;opacity:.55}.c1{left:20%;top:10px}.c2{right:15%;top:35px}.heart-mark{position:absolute;bottom:18px;color:#e66b9f;font-size:24px}.m1{left:30%}.m2{left:58%}.m3{left:82%}.journey-controls{max-width:780px;margin:0 auto;text-align:center}.progress-shell{height:15px;background:#f6d7e5;border-radius:99px;margin:18px 0 7px;overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#e85f9a,#f6a5c5);border-radius:99px;transition:width .12s}.progress-text{font-weight:800;color:#a24d76;font-size:13px}.journey-note{max-width:520px;margin:22px auto 0;background:#fff;padding:15px 18px;border-radius:18px;text-align:center;box-shadow:0 8px 25px rgba(80,50,70,.07)}.hug-result{display:none;text-align:center;margin:25px auto 0;background:#fff0f7;border:2px dashed #ef9fc1;border-radius:26px;padding:25px;animation:pop .7s ease}.hug-result h3{font-size:30px;color:#d84d88;margin:5px}.hug-result p{opacity:.75}.hug-bunnies{font-size:68px;animation:hug .9s infinite alternate}@keyframes hug{to{transform:scale(1.08)}}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.music-card{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center;background:linear-gradient(135deg,#fff0f7,#f4efff);border:1px solid #edd5e4;border-radius:34px;padding:28px;box-shadow:var(--shadow)}.music-copy h2{font-size:34px;margin:8px 0}.music-copy p{line-height:1.7;opacity:.7}.music-player{border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 15px 40px rgba(45,25,38,.18);border:1px solid #ead7e1}.music-player iframe{width:100%;height:152px;border:0;display:block}.music-note{margin-top:12px;font-size:12px;opacity:.65}.music-start{margin-top:12px}
+
+.letter-section{padding:80px 0}.love-letter{max-width:900px;margin:28px auto 0;background:linear-gradient(145deg,#fffafd,#fff0f7);border:1px solid #f2cadc;border-radius:34px;padding:48px 54px;box-shadow:var(--shadow);position:relative;overflow:hidden}.love-letter:before,.love-letter:after{content:'♡';position:absolute;color:#f2a6c6;font-size:100px;opacity:.14}.love-letter:before{left:-20px;top:-20px}.love-letter:after{right:-10px;bottom:-30px}.letter-top{text-align:center;color:#ee6ca1;font-size:48px}.love-letter h3{font-size:32px;margin:10px 0 25px}.love-letter p{font-size:17px;line-height:2;color:#5f4b58;margin:0 0 20px;position:relative;z-index:1}.letter-sign{text-align:center;margin-top:34px;padding-top:28px;border-top:1px solid #efcddd;color:#9a607c;font-size:17px;line-height:1.8;position:relative;z-index:1}.letter-sign strong{color:#d94f8c;font-size:20px}.letter-sign span{display:inline-block;margin-top:8px;font-weight:800}.
+
+@media(max-width:720px){
+ .password{flex-direction:column}.memory-card,.future-card{grid-template-columns:1fr}.memory-photo{min-height:420px}.memory-side{padding:34px 25px}.memory-side h3{font-size:34px}.future-card{padding:25px}.gallery{display:block}.photo{height:360px;margin-bottom:14px}
+ .love-grid,.kid-gallery{grid-template-columns:1fr}.bubble{max-width:90%}.sos-board-layout{grid-template-columns:1fr}.music-card{grid-template-columns:1fr}.music-player{max-width:100%}.game-head,.journey-title{flex-direction:column}.route{grid-template-columns:85px 1fr 85px;height:250px}.city-icon{font-size:48px}.city>span{font-size:11px}.traveler{font-size:42px}
+ section{padding:60px 0}.hero{min-height:88vh}
+}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<div id="lock">
+  <div class="lock-card">
+    <div class="heart">💗</div>
+    <div class="kicker">Öykü &amp; Enes</div>
+    <h1>Bu küçük evrene hoş geldin.</h1>
+    <p>Burada birkaç fotoğraf, birkaç gülümseme ve sana sakladığım küçük sürprizler var. 🔐</p>
+    <div class="password">
+      <input id="pw" type="password" placeholder="Şifreyi gir..." autocomplete="off">
+      <button onclick="unlock()">Aç 💌</button>
+    </div>
+    <div id="error"></div>
+  </div>
+</div>
+
+<main id="site">
+  <header class="hero">
+    <span class="floating-heart h1">♡</span><span class="floating-heart h2">♥</span>
+    <span class="floating-heart h3">♡</span><span class="floating-heart h4">♥</span>
+    <div class="hero-inner">
+      <div class="kicker">Öykü &amp; Enes</div>
+      <h1>İyi ki<br>sen.</h1>
+      <p class="lead">Bazı insanlar hayatına girer. Bazılarıysa hayatının en güzel tarafına dönüşür. Benim için sen, ikincisisin Öykü. 🤍</p>
+      <a class="scroll" href="#muzik">Aşağı doğru küçük bir yolculuk ↓</a>
+    </div>
+  </header>
+
+  <section id="en-ustte-biz" class="couple-section">
+    <div class="memory-card">
+      <div class="memory-photo"><img src="assets/birlikte-gercek-gibi-crop.jpg" alt="Öykü & Enes birlikte"></div>
+      <div class="memory-side">
+        <div class="memory-heart">♡</div>
+        <div class="kicker">BİZE ÖZEL</div>
+        <h3>En sevdiğim yer,<br>senin yanın.</h3>
+        <p>Bir gün böyle bir fotoğrafı gerçekten çektiğimizde, bu sayfaya onun gerçek halini koyacağız. O güne kadar bu kare, birlikte olduğumuz o güzel anların küçük bir hayali olsun. 🤍</p>
+        <div class="mini-note">Öykü &amp; Enes<br><span>yan yana, mutlu, hep birlikte. 💗</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="muzik" class="music-section">
+    <div class="section-title">
+      <div class="kicker">Bizim şarkımız</div>
+      <h2>Ate — Diğer Yarım 🎶</h2>
+      <p>Site açıldığında, mümkün olduğunda şarkımız da bizimle başlasın. 🤍</p>
+    </div>
+    <div class="music-card">
+      <div class="music-copy">
+        <div class="sos-top-heart">💗</div>
+        <div class="kicker">Öykü &amp; Enes</div>
+        <h2>Gece bitmesin, biz kalalım.</h2>
+        <p>Bu küçük evrenin şarkısı artık video yerine doğrudan müzik oynatıcısıyla burada. 💗</p>
+        <button class="cta music-start" onclick="startMusic()">Diğer Yarım'ı Aç 🎶</button>
+        <div class="music-note">ATE — Diğer Yarım • Resmî Spotify oynatıcısı</div>
+      </div>
+      <div class="music-player">
+        <iframe id="musicFrame" title="ATE — Diğer Yarım" src="https://open.spotify.com/embed/track/38QSynLcDBfbETORhSsssH?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="hikaye">
+    <div class="section-title">
+      <div class="kicker">Fotoğraf albümümüz</div>
+      <h2>Senin en güzel hallerin</h2>
+      <p>Her karede başka bir Öykü, ama benim için hepsinde aynı güzellik.</p>
+    </div>
+    <div class="gallery">
+      <div class="photo"><img src="assets/oyku-01.jpg"><div class="caption">Bakışına ayrı bir zaafım var. 🫠</div></div>
+      <div class="photo"><img src="assets/oyku-02.jpg"><div class="caption">Gülüşün: tehlikeli derecede güzel.</div></div>
+      <div class="photo"><img src="assets/oyku-03.jpg"><div class="caption">Ayna bile senden yana. 🤍</div></div>
+      <div class="photo"><img src="assets/oyku-04.jpg"><div class="caption">Şu bakışa itiraz edebilecek biri var mı?</div></div>
+      <div class="photo"><img src="assets/oyku-05.jpg"><div class="caption">Ve evet... yine kalbimi aldın.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <div class="kicker">Bizden küçük notlar</div>
+      <h2>Birlikte güzel olan şeyler</h2>
+      <p>Seni Anlatmak belki sayfalarca kitaplarca. sitelerce sürecek ama en çok bilmeni istediklerim bunlar</p>
+    </div>
+    <div class="timeline">
+      <article class="note"><strong>01 • İlk gülümseme</strong><p>Seninle ilgili en sevdiğim şeylerden biri, en sıradan anı bile güzel hissettirebilmen. Bazen bir mesajın, bazen tek bir bakışın yetiyor.</p></article>
+      <article class="note"><strong>02 • Bizim saçma anlarımız</strong><p>Güldüğünde yanağındaki çukura beni gömmelerini istiyorum güzelim cennetin en güzel yeri orası çünkü &lt;3</p></article>
+      <article class="note"><strong>03 • Bundan sonrası</strong><p>Henüz yaşamadığımız o kadar çok güzel anı var ki. Bu site aslında onların sadece ilk sayfalarından biri.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <div class="kicker">Sana söylemek istediklerim</div>
+      <h2>Üç küçük itiraf</h2>
+    </div>
+    <div class="love-grid">
+      <div class="love-card"><div class="emoji">🌙</div><h3>Gece aklıma geliyorsun</h3><p>Günün sonunda zihnimde kalan en güzel şeylerden biri yine sen oluyorsun.</p></div>
+      <div class="love-card"><div class="emoji">🫶</div><h3>Yanında kendimim</h3><p>En güzel tarafı da bu. Rol yapmadan, kasmadan, olduğum gibi kalabildiğim yerlerden biri senin yanın.</p></div>
+      <div class="love-card"><div class="emoji">💌</div><h3>Bu daha başlangıç</h3><p>Birlikte biriktireceğimiz anılar, şu an burada gördüğün her şeyden çok daha güzel olacak.</p></div>
+    </div>
+  </section>
+
+
+  <section id="seni-seviyorum">
+    <div class="game-card" style="text-align:center;background:linear-gradient(135deg,#fff0f7,#f7efff)">
+      <div class="sos-top-heart">💗</div>
+      <div class="kicker">Sadece sana</div>
+      <h2 style="font-size:38px;margin:8px 0">Sana bir şey söylemek istiyorum.</h2>
+      <p id="loveButtonMessage" style="opacity:.7;line-height:1.7">Hazırsan aşağıdaki butona dokun. 💌</p>
+      <button class="cta" id="loveButton" onclick="sayILoveYou()">Seni Seviyorum ❤️</button>
+    </div>
+  </section>
+
+  <section class="future-section">
+    <div class="future-card">
+      <div class="future-copy">
+        <div class="kicker">Geleceğe sakladığımız</div>
+        <h2>Bir hayalimiz daha var. 🐰</h2>
+        <p>Bir gün Öykü &amp; Enes yan yana, Masal, Destan, Rüya ve Pars da yanımızda... Küçük ailemizin en tatlı karesi.</p>
+        <div class="future-names"><span>Öykü</span><b>♡</b><span>Enes</span><b>♡</b><span>Masal</span><span>Destan</span><span>Rüya</span><span>Pars</span></div>
+      </div>
+      <div class="family-visual"><div class="family-orbit">♡</div><div class="family-people">🐰 🧑🏻‍🤝‍🧑🏻 🐰</div><div class="family-kids">🐇 🐱 🐧 🐿️</div><small>Bir gün gerçekten. 🤍</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kids">
+      <div class="section-title">
+        <div class="kicker">Bizim minik ekip</div>
+        <h2>Masal • Destan • Rüya • Pars</h2>
+        <p>Evrenimizin en tatlı, en yaramaz ve en yorumcu dört üyesi. 🐰🐱🐧🐿️</p>
+      </div>
+      <div class="kid-gallery">
+        <img src="assets/cocuklar-01.jpg" alt="Masal, Destan, Rüya ve Pars">
+        <img src="assets/cocuklar-02.jpg" alt="Masal, Destan, Rüya ve Pars uyurken">
+        <img src="assets/cocuklar-03.jpg" alt="Masal, Destan, Rüya ve Pars birlikte">
+      </div>
+      <div class="chat">
+        <div class="bubble left"><b>🐰 Masal</b>“Bence annem çok güzel olmuş... Babam yine bakıp bakıp duruyor.” 👀💗</div>
+        <div class="bubble right"><b>🐱 Destan</b>“Ben sadece şunu söyleyeceğim: Evde romantizm tamam da, mama saatini kimse unutmasın.” 😼</div>
+        <div class="bubble left"><b>🐧 Rüya</b>“Ben ikisinin de birbirine böyle baktığını görünce uyuyorum. Çok tatlılar.” 💤</div>
+        <div class="bubble right"><b>🐿️ Pars</b>“Benim oyum belli: Daha çok fotoğraf, daha çok macera, daha çok aile zamanı!” 🥹✨</div>
+        <div class="bubble left"><b>🐰 Masal</b>“Bir de babama söyleyin... anneme bugün güzel bir iltifat etsin. Biz takipteyiz.” 😂</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="oyunlar">
+    <div class="section-title">
+      <div class="kicker">Öykü &amp; Enes için 🎮</div>
+      <h2>Küçük oyunlarımız</h2>
+      <p>Biraz eğlenelim, biraz da birbirimize yaklaşalım. 💗</p>
+    </div>
+
+    <div class="game-card sos-game">
+      <div class="sos-top-heart">💗</div>
+      <div class="sos-top-label">SIRADAKİ HARF &nbsp; S O S</div>
+      <div class="game-head">
+        <div>
+          <div class="kicker">01 • Öykü için Mini SOS</div>
+          <h3>Sen seç, ben sana yardım edeyim. 🥹</h3>
+          <p>Önce S veya O seç, sonra 9 kareden birine yerleştir. Benim hamlem otomatik gelecek ve oyunu kazanman için sana yardım edeceğim. 💗</p>
+        </div>
+        <div class="score-pill">Öykü <span id="sosScore">0</span> 💗</div>
+      </div>
+      <div class="sos-board-layout">
+        <div class="sos-board" id="sosBoard">
+          <button class="sos-cell" data-index="0" onclick="placeSOS(0)"></button><button class="sos-cell" data-index="1" onclick="placeSOS(1)"></button><button class="sos-cell" data-index="2" onclick="placeSOS(2)"></button>
+          <button class="sos-cell" data-index="3" onclick="placeSOS(3)"></button><button class="sos-cell" data-index="4" onclick="placeSOS(4)"></button><button class="sos-cell" data-index="5" onclick="placeSOS(5)"></button>
+          <button class="sos-cell" data-index="6" onclick="placeSOS(6)"></button><button class="sos-cell" data-index="7" onclick="placeSOS(7)"></button><button class="sos-cell" data-index="8" onclick="placeSOS(8)"></button>
+        </div>
+        <div class="sos-controls">
+          <h4>Harfini seç 💌</h4>
+          <p>İstediğin harfi seçip boş bir kareye dokun. Sonra benim yardım hamlem otomatik gelecek.</p>
+          <div class="letter-picks">
+            <button class="letter-pick active" id="pickS" onclick="chooseSOSLetter('S')">S</button>
+            <button class="letter-pick" id="pickO" onclick="chooseSOSLetter('O')">O</button>
+          </div>
+          <div class="sos-status" id="sosMessage">S seçili. Bir kare seç ve oyunu başlat. 💗</div>
+          <div class="sos-scoreline"><div class="mini-score">Sen: <span id="sosPlayerScore">0</span></div><div class="mini-score">Ben: <span id="sosAiScore">0</span></div></div>
+          <button class="sos-reset" onclick="resetSOS()">Oyunu yeniden başlat</button>
+          <div class="sos-win" id="sosWin">🎉 KAZANDIN ÖYKÜ! 🎉<br><span>Ben zaten seni kazandırmak için buradaydım. 💗</span></div>
+        </div>
+      </div>
+    </div>
+
+
+  <section>
+    <div class="secret">
+      <div class="kicker" style="color:#ffb4d2">Son bir sürpriz</div>
+      <h2>Öykü &amp; Enes, buna tıklamalısın. 👀</h2>
+      <p>Buraya kadar geldiysen küçük bir sırrı hak ettin. Aşağıdaki butona dokun ve kalbinin biraz daha hızlı atmasına izin ver.</p>
+      <button class="cta" onclick="surprise()">Sürprizi Aç 💗</button>
+      <div id="surprise">“Öykü... Bu sayfadaki bütün fotoğrafları, bütün cümleleri, bütün küçük detayları bir kenara bıraksak bile geriye tek bir şey kalıyor: <b>seni çok seviyorum.</b> İyi ki hayatımdasın. İyi ki benim hikâyemin en güzel yerlerinden birisin. Ve daha yazacağımız çok sayfa var. ❤️”</div>
+    </div>
+  </section>
+
+
+
+
+  <section id="yolculugumuz">
+    <div class="section-title">
+      <div class="kicker">Enes &amp; Öykü</div>
+      <h2>Enes, Öykü'ye Doğru Yürüyor 🐇</h2>
+      <p>İstanbul'dan Ankara'ya... Her dokunuşta biraz daha yaklaşıyorum.</p>
+    </div>
+    <div class="game-card journey-game">
+      <div class="journey-title">
+        <div>
+          <div class="kicker">Enes &amp; Öykü • İstanbul → Ankara</div>
+          <h3>Enes, Öykü'ye Doğru Yürüyor 🐇</h3>
+          <p>Her bastığında sana biraz daha yaklaşıyorum. Ne kadar hızlı basarsan, o kadar hızlı geliyorum.</p>
+        </div>
+        <div class="distance-box"><span id="remaining">478</span> km<br><small>kaldı</small> ❤️</div>
+      </div>
+
+      <div class="route">
+        <div class="city ist"><span>İSTANBUL</span><div class="city-icon">🌊</div></div>
+        <div class="path">
+          <div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
+          <div class="road"></div>
+          <div class="traveler" id="traveler">🐇</div>
+          <div class="heart-mark m1">♡</div><div class="heart-mark m2">♡</div><div class="heart-mark m3">♡</div>
+        </div>
+        <div class="city ank"><span>ANKARA</span><div class="city-icon">🏙️</div></div>
+      </div>
+
+      <div class="journey-controls">
+        <button class="cta game-btn" id="walkBtn" onclick="walkToOyku()">👆 ÖYKÜ'YE DOĞRU YÜRÜ ❤️</button>
+        <div class="progress-shell">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text"><span id="walkKm">0</span> / 478 km</div>
+      </div>
+
+      <div class="journey-note" id="journeyNote">“Senin için yürümek yorulmak değil, sana kavuşmak.” 💌</div>
+
+      <div class="hug-result" id="hugResult">
+        <div class="hug-bunnies">🐇💗🐇</div>
+        <h3>SONUNDA KAVUŞTUK! 🥹❤️</h3>
+        <p>İstanbul'dan Ankara'ya kadar geldim. Şimdi tek istediğim sana sarılmak.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sana-mektubum" class="letter-section">
+    <div class="section-title">
+      <div class="kicker">Öykü &amp; Enes</div>
+      <h2>Sana söyleyemediklerimin bir kısmı... ❤️</h2>
+      <p>Bazı şeyler bir fotoğrafa, bir oyuna ya da birkaç cümleye sığmıyor. O yüzden bunu biraz uzun tutmak istedim.</p>
+    </div>
+    <div class="love-letter">
+      <div class="letter-top">♡</div>
+      <h3>Güzelim Öykü,</h3>
+      <p>Ben seni ne kadar sevdiğimi anlatmaya çalıştıkça kelimelerin ne kadar yetersiz kaldığını daha iyi anlıyorum. Çünkü sana karşı hissettiğim şey sadece “seni seviyorum” demekten çok daha büyük. Sen benim günümün içinde küçücük bir mesajla bile kocaman bir mutluluk oluşturabilen, aklıma geldiğinde yüzümü istemsizce güldüren, varlığıyla hayatımın anlamını değiştiren insansın.</p>
+      <p>Bazen düşünüyorum da, iyi ki sana <b>“Tanışalım mı?”</b> diye yazmışım. O küçücük cümlenin hayatımda bu kadar büyük bir yere dönüşeceğini o an bilseydim, belki de o mesajı gönderirken ellerim daha çok titrerdi. Ama şimdi geriye dönüp baktığımda, hayatımda verdiğim en güzel kararlardan biri olduğunu biliyorum.</p>
+      <p><b>15 Ağustos'u asla unutmayacağım.</b> Çünkü o tarih benim için sıradan bir gün değil. O gün hayatıma sen girdin. Ve bir insanın hayatına başka bir insanın girmesi nasıl olur da bir tarihi sonsuza kadar güzelleştirir, bunu seninle öğrendim. 15 Ağustos artık takvimde duran bir sayı değil; benim için senin hayatıma geldiğin, hikâyemizin başladığı ve kalbimin “işte bu” dediği gün.</p>
+      <p>Belki senin için o gün sadece geçmişte kalmış bir tarih gibi görünebilir. Ama benim için her düşündüğümde yeniden yaşadığım bir gün. Çünkü o günün sonunda hayatımda <b>sen</b> vardın. Ve insanın hayatına sevdiği kişinin girdiği gün, bence bir insanın yaşayabileceği en mutlu günlerden biridir.</p>
+      <p>Seni sadece güzel olduğun için sevmiyorum. Gülüşünü, bakışını, konuşmanı, bazen saçmalamanı, bazen çocuk gibi olmanı, bazen trip atmanı, bazen hiçbir şey söylemeden bile ne demek istediğini hissettirmeyi seviyorum. Seninle ilgili küçük gibi görünen ne varsa benim için ayrı bir anlam taşıyor. Sesini duymak, senden mesaj gelmesi, birlikte gülmek, saçma sapan şeylere kahkaha atmak... Bunların hepsi benim için hayatın en güzel tarafları.</p>
+      <p>Ve şunu bilmeni istiyorum: Ben senin sadece bugününü değil, yarınlarını da merak ediyorum. Seninle daha çok anı biriktirmek, daha çok fotoğraf çekilmek, daha çok gülmek, daha çok kavga edip sonra yine birbirimize sarılmak, bir gün dönüp bütün bunlara bakıp “iyi ki” demek istiyorum.</p>
+      <p>Belki bugün elimizde sadece birkaç fotoğraf, birkaç mesaj ve birkaç güzel anı var. Ama ben bunların devamının geleceğine inanıyorum. Çünkü benim istediğim şey bir süreliğine hayatında olmak değil. <b>Senin yanında kalabilmek.</b> Seninle birlikte büyüyen, değişen ve güzelleşen bir hikâyenin içinde olmak.</p>
+      <p>Bir gün gerçekten yan yana olduğumuzda, bugün burada hayalini kurduğumuz fotoğrafları çekeceğiz. Belki o zaman bu sayfaya bakıp “Biz bunların hepsini gerçekten yaşamışız” diyeceğiz. Masal, Destan, Rüya ve Pars da yanımızda olacak; bizim küçük dünyamız daha da büyümüş olacak.</p>
+      <p>Ve eğer bir gün bana “Beni neden bu kadar seviyorsun?” diye sorarsan, sana tek bir sebep söyleyemem. Çünkü seni sevmemin tek bir nedeni yok. <b>Sen olduğun için seviyorum.</b> Hayatıma sen girdiğin için, bana kendimi başka türlü hissettirdiğin için, kalbimde kendine bambaşka bir yer açtığın için seviyorum.</p>
+      <p>İyi ki o mesajı attım. İyi ki sen cevap verdin. İyi ki 15 Ağustos'u hayatımın en güzel tarihlerinden biri yaptın. İyi ki varsın. Ve iyi ki benim hikâyemin en güzel yerinde sen varsın.</p>
+      <div class="letter-sign">Seni anlatmaya kelimeler yetmez...<br><strong>Ben yine de ömrüm yettiğince anlatmaya devam edeceğim. ❤️</strong><br><span>Öykü &amp; Enes</span></div>
+    </div>
+  </section>
+
+  <footer>
+    Öykü &amp; Enes için, küçük bir kalpten. ♡<br>
+    <span>24 Ekim'in şifresiyle açılan bu küçük evren.</span>
+  </footer>
+</main>
+
+<script>
+function unlock(){
+  const value=document.getElementById('pw').value.trim().toLowerCase().replaceAll(' ','');
+  if(value==='24ekim'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('site').style.display='block';
+    burst(18);
+    window.scrollTo(0,0);
+  }else{
+    document.getElementById('error').textContent='Hmm... Bu evrene girmek için doğru tarihi bulmalısın. 💭';
+    document.getElementById('pw').value='';
+  }
+}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function surprise(){
+  document.getElementById('surprise').style.display='block';
+  burst(35);
+}
+function burst(n){
+  const wrap=document.getElementById('hearts');
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span'); s.className='heart-pop';
+    s.textContent=['♥','♡','💗','✨'][Math.floor(Math.random()*4)];
+    s.style.left=(Math.random()*100)+'vw';
+    s.style.top=(55+Math.random()*35)+'vh';
+    s.style.animationDelay=(Math.random()*.7)+'s';
+    wrap.appendChild(s);
+    setTimeout(()=>s.remove(),3200);
+  }
+}
+
+let selectedSOSLetter='S';
+let sosBoard=Array(9).fill('');
+let sosScore=0, sosAiScore=0, sosTurns=0, sosLocked=false, lastWalkClick=0;
+const sosLines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function chooseSOSLetter(letter){
+  if(sosLocked)return;
+  selectedSOSLetter=letter;
+  document.getElementById('pickS').classList.toggle('active',letter==='S');
+  document.getElementById('pickO').classList.toggle('active',letter==='O');
+  document.getElementById('sosMessage').textContent=letter+' seçili. Şimdi boş bir kareye dokun. 💗';
+}
+function sosTriplet(a,b,c){
+  return (a==='S'&&b==='O'&&c==='S');
+}
+function getCompletedLines(board){
+  return sosLines.filter(line=>sosTriplet(board[line[0]],board[line[1]],board[line[2]]));
+}
+function lineHasCell(line,idx){return line.includes(idx)}
+function aiCanScore(board){
+  for(const idx of board.map((v,i)=>v?null:i).filter(i=>i!==null)){
+    for(const letter of ['S','O']){
+      const test=[...board]; test[idx]=letter;
+      const before=getCompletedLines(board).length, after=getCompletedLines(test).length;
+      if(after>before)return {idx,letter};
+    }
+  }
+  return null;
+}
+function aiSetupMove(board){
+  const empties=board.map((v,i)=>v?null:i).filter(i=>i!==null);
+  // Deliberately build an SOS for Öykü whenever possible.
+  for(const line of sosLines){
+    const vals=line.map(i=>board[i]);
+    const s=vals.findIndex(v=>v==='S');
+    const empty=line.filter(i=>!board[i]);
+    const os=vals.filter(v=>v==='O').length;
+    if(s!==-1 && empty.length>=2 && os===0) return {idx:empty[0],letter:'O'};
+    if(vals.filter(v=>v==='S').length===1 && vals.includes('O') && empty.length>=1) return {idx:empty[0],letter:'S'};
+  }
+  const preferred=[4,0,2,6,8,1,3,5,7];
+  const idx=preferred.find(i=>empties.includes(i));
+  if(idx===undefined)return null;
+  return {idx,letter:board.includes('S')?'O':'S'};
+}
+function renderSOS(){
+  document.querySelectorAll('.sos-cell').forEach((cell,i)=>{
+    cell.textContent=sosBoard[i];
+    cell.disabled=Boolean(sosBoard[i])||sosLocked;
+    cell.classList.remove('win');
+  });
+  const lines=getCompletedLines(sosBoard);
+  lines.forEach(line=>line.forEach(i=>document.querySelector('.sos-cell[data-index="'+i+'"]').classList.add('win')));
+  document.getElementById('sosScore').textContent=sosScore;
+  document.getElementById('sosPlayerScore').textContent=sosScore;
+  document.getElementById('sosAiScore').textContent=sosAiScore;
+}
+function finishSOS(){
+  sosLocked=true;
+  document.getElementById('sosWin').classList.add('show');
+  document.getElementById('sosMessage').textContent='Bitti! Sen kazandın Öykü. Ben de bunu özellikle böyle yaptım. 🥹💗';
+  renderSOS();
+  burst(35); confetti(70);
+}
+function placeSOS(idx){
+  if(sosLocked||sosBoard[idx])return;
+  const before=getCompletedLines(sosBoard).length;
+  sosBoard[idx]=selectedSOSLetter;
+  sosTurns++;
+  const after=getCompletedLines(sosBoard).length;
+  if(after>before){sosScore+=1; document.getElementById('sosMessage').textContent='Harika! Bir SOS yaptın. 💗';}
+  renderSOS();
+  if(sosScore>=1){finishSOS();return;}
+  setTimeout(aiSOSMove,420);
+}
+function aiSOSMove(){
+  if(sosLocked)return;
+  let move=aiCanScore(sosBoard);
+  if(!move)move=aiSetupMove(sosBoard);
+  if(!move){finishSOS();return;}
+  const before=getCompletedLines(sosBoard).length;
+  sosBoard[move.idx]=move.letter;
+  const after=getCompletedLines(sosBoard).length;
+  if(after>before){
+    // This point is intentionally gifted to Öykü.
+    sosScore+=1;
+    document.getElementById('sosMessage').textContent='Benim hamlem de sana SOS getirdi. 😌💗';
+  }else{
+    document.getElementById('sosMessage').textContent='Ben de bir harf bıraktım. Şimdi sıra yine sende. ✨';
+  }
+  renderSOS();
+  if(sosScore>=1 || sosBoard.every(Boolean)){finishSOS();return;}
+}
+function resetSOS(){
+  sosBoard=Array(9).fill(''); sosScore=0; sosAiScore=0; sosTurns=0; sosLocked=false; selectedSOSLetter='S';
+  document.getElementById('sosWin').classList.remove('show');
+  chooseSOSLetter('S'); renderSOS();
+  document.getElementById('sosMessage').textContent='S seçili. Bir kare seç ve oyunu başlat. 💗';
+}
+function sayILoveYou(){
+  document.getElementById('loveButton').style.display='none';
+  document.getElementById('loveButtonMessage').innerHTML='<b style="font-size:28px;color:#d94e89">Bende Seni Çok Seviyorum. 🥹❤️</b>';
+  burst(45); confetti(100);
+}
+function confetti(n){
+  const wrap=document.getElementById('hearts');
+  const colors=['#ff5d9e','#ffd166','#6ee7b7','#60a5fa','#c084fc','#fb7185','#f9a8d4'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('span'); c.className='confetti';
+    c.style.left=(Math.random()*100)+'vw'; c.style.top=(-10-Math.random()*25)+'vh';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.setProperty('--dx',((Math.random()-.5)*220)+'px');
+    c.style.setProperty('--rot',((Math.random()-.5)*1200)+'deg');
+    c.style.animationDelay=(Math.random()*.35)+'s';
+    wrap.appendChild(c); setTimeout(()=>c.remove(),3400);
+  }
+}
+function surprise(){document.getElementById('surprise').style.display='block';burst(35);confetti(55)}
+function startMusic(){
+  const frame=document.getElementById('musicFrame');
+  frame.scrollIntoView({behavior:'smooth',block:'center'});
+  try{ frame.contentWindow.postMessage({command:'play'}, '*'); }catch(e){}
+}
+function unlock(){
+  const value=document.getElementById('pw').value.trim().toLowerCase().replaceAll(' ','');
+  if(value==='24ekim'){
+    document.getElementById('lock').style.display='none'; document.getElementById('site').style.display='block'; burst(18); window.scrollTo(0,0);
+  }else{document.getElementById('error').textContent='Hmm... Bu evrene girmek için doğru tarihi bulmalısın. 💭';document.getElementById('pw').value='';}
+}
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function walkToOyku(){
+  if(walked>=totalKm)return;
+  const now=performance.now(); const delta=lastWalkClick?now-lastWalkClick:700; lastWalkClick=now;
+  const speed=Math.max(5,Math.min(34,Math.round(35-(Math.min(delta,700)/700)*30)));
+  walked=Math.min(totalKm, walked+speed);
+  const pct=(walked/totalKm)*100;
+  document.getElementById('walkKm').textContent=walked; document.getElementById('remaining').textContent=totalKm-walked; document.getElementById('progressBar').style.width=pct+'%'; document.getElementById('traveler').style.left=pct+'%';
+  const notes=['Biraz daha yaklaştım... ❤️','Öykü, yol uzun ama sen varsın ya. 🥹','Hızlandım! Sana yetişmem lazım. 💗','Ankara göründü galiba! 👀','Az kaldı sevgilim...'];
+  document.getElementById('journeyNote').textContent=notes[Math.floor(Math.random()*notes.length)];
+  if(walked>=totalKm){document.getElementById('walkBtn').textContent='KAVUŞTUK! 🥹❤️';document.getElementById('hugResult').style.display='block';document.getElementById('journeyNote').textContent='Mesafe bitti. Şimdi sıra sarılmakta. 🤍';burst(45);confetti(80);}
+}
+let walked=0; const totalKm=478;
+function initSOS(){renderSOS()}
+initSOS();
+</script>
+</body>
+</html>
